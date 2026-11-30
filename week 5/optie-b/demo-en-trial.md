@@ -9,7 +9,7 @@ Omgeving: Europees datacenter (`crm.zoho.eu`), organisatie "zitwerk bv", **Profe
 | Onderdeel | Stand |
 |---|---|
 | Voorbeelddata van Zoho | verwijderd |
-| Bedrijven | 30 geïmporteerd, met eigen velden Zitwerk ID, BTW-nummer, Account manager, Bron, Account manager te bevestigen |
+| Bedrijven | 34 in de bron, 30 geïmporteerd na het samenvoegen van vier dubbele paren. Eigen velden omvatten Zitwerk ID, btw-nummer, Account manager, Bron en Account manager te bevestigen. |
 | Contacten | 64 geïmporteerd en gekoppeld aan hun bedrijf via de bedrijfsnaam; eigen velden Toestemming mailing, Toestemming aangevuld, E-mail aan te vullen, Mailbaar |
 | Producten | 12 geïmporteerd (productcode = artikelnummer) |
 | Offertes (Deals) | 45 geïmporteerd in de pijplijn "Zitwerk verkoop"; eigen velden Zitwerk ID, Account manager, Laatste opvolging, Vervaldatum contract, Testdata-vlag |
@@ -23,12 +23,12 @@ Schermafbeeldingen staan in de map `screenshots/`.
 ### Keuzes en beperkingen die in de pitch eerlijk gezegd moeten worden
 
 - **Afsluitdatum:** Zoho vraagt bij elke deal een afsluitdatum. De 5 leads zonder offertedatum (Zitwerk ID 7, 16, 33, 36, 41) kregen **31/12/2026 als placeholder**. Voor alle andere deals is de afsluitdatum de datum van de offerte. Dit is een technische noodoplossing en geen gegeven van Zitwerk.
-- **Testdata:** de kolom `vervaldatum_testdata` bevat "TESTDATA - niet echt, vervangen door Zitwerk". De contractvervaldata zijn dus testdata; ze zitten in het veld "Testdata-vlag".
+- **Testdata.** De contractvervaldata zijn fictief en staan in het datumveld ‘Vervaldatum contract’. Het aparte veld ‘Testdata-vlag’ markeert deze data zodat Zitwerk ze vóór livegang kan vervangen.
 - **Duplicaten:** de opgeschoonde bedrijven bevatten de 4 samengevoegde paren niet meer. Voor demostap 2 moet er nog een dubbel bedrijf bij.
 - **Account manager:** de namen uit de CSV zijn geen Zoho-gebruikers (de trial heeft één gebruiker), dus staan ze in een tekstveld. Als eigenaar van elk record staat Lukas Bohez.
-- **Herinnering in de demo:** een workflow op datum start pas op een toekomstige datum. Voor bestaande offertes (laatste opvolging maanden geleden) gaat de taak dus niet meer automatisch af. Voor de demo: pas bij één offerte "Laatste opvolging" aan naar vandaag en toon de regel, of toon een lijst met offertes die al meer dan 14 dagen niet zijn opgevolgd (11 volgens de gezamenlijke offerte).
+- **Herinnering in de demo.** Toon de taakregel en de lijst met achterstallige offertes. Test met een aparte deal of Zoho de taak daadwerkelijk aanmaakt. Verifieer e-mail apart.
 - **Versies van offertes:** Zoho heeft geen automatische offerteversies; werkwijze is een kopie met versienummer.
-- **Nog niet getest:** de Exact Online-koppeling, de Outlook-koppeling, en of de Exact Online-connector in Professional werkt.
+- **Nog te testen.** De Outlook-integratie, de Exact Online-synchronisatie in Zitwerks omgeving en een herinnering op de contractvervaldatum. De Gunfactor vermeldt ondersteuning voor Professional en Exact Online België.
 
 ## Deel 1: de trial aanmaken (gedaan, ter info)
 
@@ -61,7 +61,7 @@ Gevolgen voor de demo:
 - **Stap 2 (duplicaat oplossen)** kan niet met de opgeschoonde bedrijven: de 4 dubbele paren zijn al samengevoegd. Voor de demo moet er een dubbel record in zitten. Vraag Jarne om het oorspronkelijke bestand erbij te houden, of voeg zelf één bewust dubbel bedrijf toe.
 - Het veld **vervaldatum onderhoudscontract** bestaat al in de offertes (`vervaldatum_contract`). Importeer het als datumveld; dan hoeven we het niet apart toe te voegen.
 - `mailbaar` en `toestemming_aangevuld` kunnen rechtstreeks als velden mee, zodat de GDPR-regel ("alleen mailbaar bij toestemming en e-mail") zichtbaar is.
-- `vervaldatum_testdata` lijkt een kolom voor de testdata: nagaan wat Jarne ermee bedoelt vóór je haar importeert.
+- Importeer `vervaldatum_testdata` als markering in ‘Testdata-vlag’.
 
 Opschoning volgens de gezamenlijke offerte, die bij de import nog telt:
 - contactpersonen zonder toestemming: behandelen als "nee"
@@ -82,16 +82,18 @@ Extra veld voor de demo: **vervaldatum onderhoudscontract** (komt uit `vervaldat
 
 | # | Stap | Wat je toont | ± tijd |
 |---|---|---|---|
-| 1 | CSV-data tonen | Bedrijven, contacten, offertes en producten staan in Zoho na de import | 30 s |
-| 2 | Duplicaat oplossen | Twee Delta Logistiek-records vinden met Find & Merge en samenvoegen; contacten schuiven mee | 30 s |
-| 3 | Nieuwe lead | Lead aanmaken (webformulier is een mooie extra) en omzetten naar bedrijf, contact en deal | 30 s |
-| 4 | Offerte uit catalogus | In de deal een offerte maken met producten uit de prijslijst (bv. ZW-BU-100) | 40 s |
-| 5 | Door de pijplijn | Deal van fase "offerte" naar de volgende fase slepen in de Kanban-weergave | 20 s |
-| 6 | Herinnering | Workflow die een taak en e-mail maakt als een offerte >14 dagen niet opgevolgd is | 30 s |
+| 1 | Importresultaat en pijplijn | Toon de geïmporteerde aantallen en het kanbanbord. De uitgangssituatie telt 28 open dossiers voor €919.800. | 25 s |
+| 2 | Duplicaat oplossen | Voeg vooraf een dubbel testbedrijf toe. Toon met Find & Merge welk bedrijf je behoudt en controleer het gekoppelde contact. | 25 s |
+| 3 | Nieuwe lead | Maak een testlead aan en zet die om naar een bedrijf, contact en deal. Gebruik deze demodeal ook in stap 4 en 5. | 30 s |
+| 4 | Offerte uit catalogus | Maak bij de nieuwe demodeal een offerte met 10 × ZW-AK-500 (€189 per stuk) en 2 × ZW-DI-700 (€980 per stuk). Toon het subtotaal van €3.850 excl. btw. Zet het dealbedrag op €3.850 en de dealfase op ‘offerte’. | 40 s |
+| 5 | Door de pijplijn | Sleep dezelfde demodeal van ‘offerte’ naar ‘onderhandeling’. | 20 s |
+| 6 | Herinnering | Toon de taakregel en daarnaast het overzicht van achterstallige offertes. | 30 s |
 
-Voor stap 6 klopt het verhaal met de data: **11 van de 14 offertes met status "offerte" zijn al meer dan 2 weken niet opgevolgd** (stand 30/11/2026). Laat de workflow die direct zien.
+Het screenshot van Vanhoutte toont een voorbeeldofferte van €3.850 bij een geïmporteerde deal van €14.500. Doe stappen 3 tot 5 met dezelfde nieuwe demodeal, zodat het offerte- en dealbedrag in het doorlopende voorbeeld overeenkomen.
 
-Technisch voor stap 6 *(te testen)*: workflowregel op het datumveld "Laatste opvolging", met een geplande actie die 14 dagen later een taak voor de eigenaar maakt. Zoho noemt dit "Execute Based on Date Field Value" en "Reminder for Workflow Tasks"; beide staan in Professional.
+Voor stap 6 toont het screenshot de datumtrigger om 08.00 uur, 14 dagen na ‘Laatste opvolging’. De taak is de directe actie zodra de regel afgaat, met ‘offerte’ als vereiste fase. Test dit met een aparte testdeal en een opvolgdatum waarbij de regel de volgende ochtend kan afgaan.
+
+Voor de achterstallige lijst gebruik je alleen fase ‘offerte’. Bij peildatum 30/11/2026 is de grens **vóór 16/11/2026**. In de bron-CSV hebben **7** deals een ‘Laatste opvolging’ vóór die grens. Bij een lege opvolgdatum gebruik je voor de lijst de oorspronkelijke offertedatum. Bij de geïmporteerde deals in deze fase staat die in ‘Afsluitdatum’. Dat levert **4** extra deals op, dus **11 van de 14**. De automatische regel kijkt naar ‘Laatste opvolging’. De vier deals met een leeg veld komen via de offertedatum in de overzichtslijst. [Opgeschoonde offertes uit de teamrepo](https://github.com/KnockaertTibo/Zitwerk-CRM/blob/593410011fc3aaee27908214fec6cf39b304ee51/zitwerk-offertes-opgeschoond.csv)
 
 ## Deel 4: opnemen
 
@@ -102,6 +104,5 @@ Technisch voor stap 6 *(te testen)*: workflowregel op het datumveld "Laatste opv
 
 ## Wat je nog nodig hebt van het team
 
-- Het oorspronkelijke bedrijvenbestand met de dubbels (voor demostap 2) en uitleg over `vervaldatum_testdata`
 - Bevestiging van uurtarief en buffer, zodat de uren van A en B vergelijkbaar zijn
 - Beslissing over wie de demo's van A en B aan elkaar plakt (Jarne: data en demo's)

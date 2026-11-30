@@ -1,14 +1,14 @@
 # Optie B: tekst om in de Google Doc te plakken
 
-Volgorde en rijen zijn dezelfde als in het sjabloon van de gedeelde Google Doc (sectie "Optie B: bestaand CRM"). Per tabel: kopieer de cellen van boven naar onder. Bedragen excl. btw. Prijzen gecontroleerd op 30/11/2026. Details en bronnen: `pakketvergelijking.md`.
+Plaktekst voor de sectie 'Optie B: bestaand CRM'. Werk in de gedeelde Google Doc per rij bij. Bedragen zijn excl. btw. Zie [pakketvergelijking](pakketvergelijking.md) voor het prijspeil en de bronnen.
 
 ## Pakket
 
 | Pakket | Gekozen? | Reden |
 |---|---|---|
-| Zoho CRM Professional | Ja | €23 per gebruiker per maand (€5.520 per jaar voor 20), past ruim onder het budget; offertes, prijslijsten, duplicaatbeheer, GDPR-instellingen, workflows en rollen zitten in dit plan; Europees datacenter; Exact Online-connector beschikbaar via de marketplace |
-| HubSpot Sales Hub Professional | Nee | €21.600 per jaar voor 20 gebruikers plus €1.470 verplichte onboarding: bijna het dubbele van het toegelaten maximum van €12.000 per jaar |
-| Odoo (Custom) | Nee | Voor extra velden is Odoo Studio nodig, enkel in het Custom-plan (€10.776 per jaar); met Exact Online-koppeling en onderhoud boven €12.000 per jaar. Volledig ERP terwijl Zitwerk enkel een CRM vraagt. Sterk punt: Belgisch en open source, dus minder leveranciersafhankelijk |
+| Zoho CRM Professional | Ja | €23 per gebruiker per maand bij jaarfacturatie (€5.520 per jaar voor 20). Offertes, prijslijsten, duplicaatbeheer, workflows en rollen zitten in dit plan. Europees datacenter. De Gunfactor biedt een Exact Online-connector voor Professional aan. |
+| HubSpot Sales Hub Professional | Nee | Bij 20 Sales Seats kost dit €21.600 per jaar, boven het maximum van €12.000. Verplichte onboarding kost eenmalig €1.470. |
+| Odoo (Custom) | Nee | Het Custom-plan bevat Studio voor extra velden. Vanaf jaar twee kosten de licenties €10.776 per jaar. Met de geraamde connector en onderhoud komt dit boven €12.000 per jaar. Odoo is Belgisch en biedt ook een open-source-editie. |
 
 ## Scope (kolommen "Inbegrepen?" en "Toelichting")
 
@@ -17,14 +17,17 @@ Volgorde en rijen zijn dezelfde als in het sjabloon van de gedeelde Google Doc (
 | Centrale bedrijven, contacten en communicatie zonder duplicaten | Ja | Vóór de import samengevoegd (4 paren); Zoho heeft samenvoegen en duplicaatcontrole op e-mailadres |
 | Pijplijn met fases en directieoverzicht | Ja | Fases op maat van Zitwerk; dashboard voor de directie |
 | Offertes uit catalogus met versies en status | Ja, beperkt | Producten, prijslijst en offertes standaard aanwezig; versies via kopie met versienummer, geen automatische versiehistoriek |
-| Herinneringen offertes en onderhoudscontracten | Ja | Workflow op datumveld: taak en e-mail bij offerte zonder opvolging na 14 dagen; vervaldatumveld voor contracten |
-| Rollen en rechten | Ja | Profielen en rollen voor directie, account managers en administratie |
-| Import van Excel-data | Ja | 30 opgeschoonde bedrijven, 64 contacten, 45 offertes, 12 producten |
+| Herinneringen offertes en onderhoudscontracten | Ja, deels ingericht | De trial bevat een taakregel voor deals in fase ‘offerte’, 14 dagen na de laatste opvolging. E-mail en een aparte herinnering op de contractvervaldatum moeten nog worden ingericht of getest. |
+| Rollen en rechten | Ja | Profielen en rollen voor directie, account managers en administratie. Test met aparte gebruikers dat verkopers alleen hun toegewezen klanten zien en dat directie alle dossiers ziet. |
+| Import van Excel-data | Ja | 34 bronbedrijven werden na het samenvoegen van vier dubbele paren als 30 bedrijven geïmporteerd. Ook geïmporteerd: 64 contacten, 45 offertes als deals en 12 producten. |
 | GDPR: toestemming, inzage, verwijdering | Ja | GDPR-instellingen in Zoho; toestemmingsveld met "nee" als standaard; procedure voor inzage en verwijdering |
-| Koppeling Outlook en Exact Online | Ja, voorwaardelijk | Outlook-integratie standaard; Exact Online via marketplace-connector met jaarlijkse kost; nog te controleren of die in Professional werkt |
+| Koppeling Outlook en Exact Online | Ja, voorwaardelijk | Voor Outlook testen we mail en agenda. De Gunfactor noemt Professional als minimumvereiste. Voor Exact Online testen we met Zitwerk de synchronisatie van klanten en verkooporders. |
 | Smartphone | Ja | Zoho CRM-app |
 | Dashboards en forecast | Ja | Eigen dashboards; forecast tot 10 forecasts |
 | Webformulier naar lead | Ja | Zoho-webformulier |
+| AI-ondersteuning: samenvatting van mails, voorstel voor een volgende actie, kans-op-winst-score | Nee | Buiten de basisofferte. De gekozen scope rekent zonder AI-tools. |
+| Klantenportaal om offertes digitaal goed te keuren | Nee | Buiten de basisofferte. Offertes worden intern in Zoho opgevolgd. |
+| Integratie met de planning van installatieploegen | Nee | Buiten de basisofferte. De geraamde koppelingen zijn Outlook en Exact Online. |
 
 ## Uren (kolom "Uren")
 
@@ -46,11 +49,11 @@ Volgorde en rijen zijn dezelfde als in het sjabloon van de gedeelde Google Doc (
 | Kost | Bedrag |
 |---|---|
 | Eenmalig | €29.184 (307,2 uur × €95) |
-| Licenties per jaar | €6.720 (Zoho Professional €5.520 plus Exact Online-connector €1.200, dat laatste is een aanname) |
+| Licenties per jaar | €6.060 (Zoho Professional €5.520 plus Exact Online-connector De Gunfactor €540 op basis van €45 per maand) |
 | Hosting per jaar | €0 (SaaS) |
 | AI-tools per jaar | €0 |
 | Onderhoud per jaar | €1.900 (20 uur × €95) |
-| Totaal 3 jaar (eenmalig + 3 × jaarlijks) | €55.044 (€29.184 + 3 × €8.620) |
+| Totaal 3 jaar (eenmalig + 3 × jaarlijks) | €53.064 (€29.184 + 3 × €7.960) |
 
 ## Risico's (kolom "Maatregel")
 
@@ -63,10 +66,10 @@ Volgorde en rijen zijn dezelfde als in het sjabloon van de gedeelde Google Doc (
 
 ## Bullets onderaan
 
-- **Planning (maand 1 tot 5):** maand 1 analyse en dataopschoning bevestigen; maand 2 configuratie pijplijn, producten en rollen; maand 3 import en koppelingen; maand 4 testen met Zitwerk en opleiding; maand 5 livegang en nazorg.
-- **Aannames:** €95 per uur, 20% buffer, ongeveer 20 gebruikers, jaarlijkse facturatie, prijzen van 30/11/2026, Zitwerk levert tijdig de bevestigingen voor de data, Exact Online-connector kost ongeveer €1.200 per jaar.
+- **Planning.** In maand 1 bevestigen we de dataopschoning en toetsen we of de Exact Online-connector past. In maand 2 configureren we pijplijn, producten en rollen. In maand 3 importeren we de data en richten we de koppelingen in. In maand 4 volgt de test met Zitwerk en de opleiding. In maand 5 gaan we live en bieden we nazorg.
+- **Aannames.** De raming rekent met €95 per uur, 20% buffer, 20 gebruikers, jaarfacturatie voor Zoho en het openbare standaardtarief van De Gunfactor. We gaan ervan uit dat Zitwerk al over Exact Online beschikt en tijdig de data en de benodigde synchronisatie bevestigt.
 - **Uitsluitingen:** maatwerkprogrammatie buiten de standaardconfiguratie, facturatie en boekhouding in het CRM, opschoning van data die enkel Zitwerk kan beslissen.
 
 ## Voor je het plakt
 
-Twee cijfers zijn nog niet bevestigd en staan zo in de tekst: de prijs van de Exact Online-connector (aanname €1.200 per jaar) en of die connector in Zoho Professional werkt. Als dat niet zo blijkt, is Enterprise nodig en komt het terugkerende bedrag rond €12.700 per jaar, boven het maximum.
+Voor de connector rekenen we met het openbare standaardtarief. Bevestig het tarief en eventuele extra kosten en test de benodigde synchronisatie met Zitwerks Exact Online-omgeving. Zonder geslaagde test blijft de koppeling voorwaardelijk. Als om een andere reden Enterprise nodig blijkt, bedraagt de raming bij dezelfde connectorprijs en hetzelfde onderhoud €12.040 per jaar. Dat ligt €40 boven het jaarbudget.
