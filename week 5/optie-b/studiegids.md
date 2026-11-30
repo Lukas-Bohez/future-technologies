@@ -2,7 +2,10 @@
 
 ## Zeg dit als je maar 30 seconden hebt
 
-> Zitwerk wil één plek voor klanten, offertes en opvolging. Ik stel Zoho CRM Professional voor. In de demo toon ik hoe een lead een offerte wordt en hoe de opvolgtaak voor de verkoper is ingesteld. Onze raming voor 20 gebruikers is €29.184 eenmalig, €7.960 per jaar en €53.064 over drie jaar, excl. btw. De leverancier ondersteunt de Exact Online-koppeling op Professional. De test met de omgeving van Zitwerk staat nog open.
+> Zitwerk wil één plek voor klanten, offertes en opvolging. Ik stel Zoho CRM Professional voor. 
+In de demo toon ik hoe een lead een offerte wordt en hoe de opvolgtaak voor de verkoper is ingesteld. 
+Onze raming voor 20 gebruikers is €29.184 eenmalig, €7.960 per jaar en €53.064 over drie jaar, excl. btw. De leverancier ondersteunt de Exact Online-koppeling op Professional. 
+De test met de omgeving van Zitwerk staat nog open.
 
 **Onthoud** 30 bedrijven · 28 open dossiers · €3.850 demo-offerte · opvolging na 14 dagen · €53.064 over drie jaar.
 
