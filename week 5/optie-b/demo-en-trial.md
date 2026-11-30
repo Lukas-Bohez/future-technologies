@@ -2,9 +2,37 @@
 
 Voor Lukas (optie B, Zoho CRM Professional). Concept van 30/11/2026. Wat ik niet van Zoho zelf kon nalezen, staat als *te testen*.
 
-## Deel 1: de trial aanmaken (doe jij zelf)
+## Stand van zaken in Zoho (30/11/2026, 15:30)
 
-Een account aanmaken en een wachtwoord kiezen doe je zelf. Ik doe dat niet voor je.
+Omgeving: Europees datacenter (`crm.zoho.eu`), organisatie "zitwerk bv", **Professional-trial van 15 dagen**, gestart op 30/11/2026 (loopt dus tot ongeveer 15/12/2026; neem de demo vóór dan op). Er zijn geen betaalgegevens ingegeven. Hoofdvaluta: euro.
+
+| Onderdeel | Stand |
+|---|---|
+| Voorbeelddata van Zoho | verwijderd |
+| Bedrijven | 30 geïmporteerd, met eigen velden Zitwerk ID, BTW-nummer, Account manager, Bron, Account manager te bevestigen |
+| Contacten | 64 geïmporteerd en gekoppeld aan hun bedrijf via de bedrijfsnaam; eigen velden Toestemming mailing, Toestemming aangevuld, E-mail aan te vullen, Mailbaar |
+| Producten | 12 geïmporteerd (productcode = artikelnummer) |
+| Offertes (Deals) | 45 geïmporteerd in de pijplijn "Zitwerk verkoop"; eigen velden Zitwerk ID, Account manager, Laatste opvolging, Vervaldatum contract, Testdata-vlag |
+| Pijplijn | "Zitwerk verkoop" met de fases lead, bezoek, offerte, onderhandeling, gewonnen, verloren (standaardpijplijn) |
+| Controle | open pijplijn 5 + 6 + 14 + 3 = 28 dossiers, samen €919.800: gelijk aan de gezamenlijke offerte |
+| Herinnering | workflowregel "Opvolging offerte na 14 dagen": 14 dagen na "Laatste opvolging" een taak voor de eigenaar, enkel in de fase "offerte" |
+| Voorbeeldofferte | "Akoestische panelen open kantoor - Vanhoutte Accountants": 10 × ZW-AK-500 plus 2 × ZW-DI-700, subtotaal €3.850 excl. btw, gekoppeld aan bedrijf, contactpersoon en deal |
+
+Schermafbeeldingen staan in de map `screenshots/`.
+
+### Keuzes en beperkingen die in de pitch eerlijk gezegd moeten worden
+
+- **Afsluitdatum:** Zoho vraagt bij elke deal een afsluitdatum. De 5 leads zonder offertedatum (Zitwerk ID 7, 16, 33, 36, 41) kregen **31/12/2026 als placeholder**. Voor alle andere deals is de afsluitdatum de datum van de offerte. Dit is een technische noodoplossing en geen gegeven van Zitwerk.
+- **Testdata:** de kolom `vervaldatum_testdata` bevat "TESTDATA - niet echt, vervangen door Zitwerk". De contractvervaldata zijn dus testdata; ze zitten in het veld "Testdata-vlag".
+- **Duplicaten:** de opgeschoonde bedrijven bevatten de 4 samengevoegde paren niet meer. Voor demostap 2 moet er nog een dubbel bedrijf bij.
+- **Account manager:** de namen uit de CSV zijn geen Zoho-gebruikers (de trial heeft één gebruiker), dus staan ze in een tekstveld. Als eigenaar van elk record staat Lukas Bohez.
+- **Herinnering in de demo:** een workflow op datum start pas op een toekomstige datum. Voor bestaande offertes (laatste opvolging maanden geleden) gaat de taak dus niet meer automatisch af. Voor de demo: pas bij één offerte "Laatste opvolging" aan naar vandaag en toon de regel, of toon een lijst met offertes die al meer dan 14 dagen niet zijn opgevolgd (11 volgens de gezamenlijke offerte).
+- **Versies van offertes:** Zoho heeft geen automatische offerteversies; werkwijze is een kopie met versienummer.
+- **Nog niet getest:** de Exact Online-koppeling, de Outlook-koppeling, en of de Exact Online-connector in Professional werkt.
+
+## Deel 1: de trial aanmaken (gedaan, ter info)
+
+Het Zoho-account is door Lukas zelf aangemaakt. Het stond eerst op de Free Edition; de Professional-trial is daarna gestart via "Try Other Editions".
 
 1. Ga naar [zoho.com/crm](https://www.zoho.com/crm/) en kies de knop om gratis te proberen (de tekst kan verschillen).
 2. Gebruik een e-mailadres dat jij beheert. De data in de demo is fictief; zet er geen echte persoonsgegevens in.

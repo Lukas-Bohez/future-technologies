@@ -15,8 +15,6 @@ Prijzen komen van de officiële prijspagina's (euro, excl. btw, jaarlijkse factu
 | Odoo (Online) | Standard | €24,90 (eerste jaar €19,90) | €5.976 | geen | ja |
 | Odoo (Online) | Custom (nodig voor Studio) | €44,90 (eerste jaar €35,90) | €10.776 | geen | te krap met koppeling en onderhoud |
 | HubSpot Sales Hub | Professional | €90 | €21.600 | €1.470 verplichte onboarding | **nee** |
-| Pipedrive | Growth | €39 | €9.360 | geen | ja, maar offertes vragen de Smart Docs-add-on (vanaf €32,50) |
-| Pipedrive | Premium | €59 | €14.160 | geen | **nee** |
 
 ### Gekozen: Zoho CRM
 
@@ -33,8 +31,6 @@ Het sterkste alternatief, en de eerlijke tweede keuze. Redenen om het toch niet 
 - Voor extra velden (bv. vervaldatum onderhoudscontract) is Odoo Studio nodig, en die zit alleen in het Custom-plan: €10.776 per jaar. Met een betalende Exact Online-koppeling (Callista: €59 tot €79 per maand) en onderhoud komt dat boven €12.000 per jaar.
 - Het is een volledig ERP; Zitwerk vraagt enkel een CRM, dus extra opleiding en configuratie voor modules die niemand vraagt.
 - Sterk punt dat we eerlijk benoemen: Odoo is Belgisch, heeft veel Belgische partners en een open-source variant. Dat scoort beter op leveranciersafhankelijkheid dan Zoho.
-
-Pipedrive vermelden we in de vergelijking als derde, maar zonder uitgebreide uitleg: offertes kosten er extra (add-on) en Premium zit boven het budget.
 
 ## 2. Scope Optie B (Zoho CRM Professional)
 
@@ -54,6 +50,8 @@ Pipedrive vermelden we in de vergelijking als derde, maar zonder uitgebreide uit
 
 Niet inbegrepen: maatwerkprogrammatie, facturatie en boekhouding in het CRM, het opschonen van data die Zitwerk zelf moet bevestigen (zie importtabel in de gezamenlijke offerte).
 
+Schermafbeeldingen van de prijspagina's (30/11/2026) staan in `screenshots/`: `zoho-prijzen-…`, `odoo-prijzen-…` en `hubspot-prijzen-…`. De ingerichte Zoho-omgeving (pijplijn, offerte, herinnering) staat er ook, zie `demo-en-trial.md`.
+
 ## 3. Urenraming (aanname van Lukas)
 
 | Onderdeel | Uren |
@@ -67,10 +65,10 @@ Niet inbegrepen: maatwerkprogrammatie, facturatie en boekhouding in het CRM, het
 | Projectleiding | 28 |
 | Nazorg | 24 |
 | **Subtotaal** | **256** |
-| Buffer 20% | 51 |
-| **Totaal** | **307** |
+| Buffer 20% | 51,2 |
+| **Totaal** | **307,2** |
 
-Eenmalige kost: 307 uur × €95 = **€29.184** (cijfers afgerond; 256 × 1,2 = 307,2 uur).
+Eenmalige kost: 307,2 uur × €95 = **€29.184**.
 
 ## 4. Prijs en kost over 3 jaar (excl. btw)
 
@@ -134,6 +132,5 @@ Uitsluitingen:
 - [Zoho CRM prijzen](https://www.zoho.com/crm/pricing.html)
 - [Odoo prijzen](https://www.odoo.com/pricing)
 - [HubSpot Sales Hub prijzen (EUR)](https://www.hubspot.com/pricing/sales?currencyCode=EUR)
-- [Pipedrive prijzen](https://www.pipedrive.com/en/pricing)
 - [Exact Online-koppeling voor Zoho CRM (marketplace)](https://marketplace.zoho.com/crm/exact-online-integration-for-zoho-crm)
 - [Exact Online Connector voor Odoo (Callista)](https://www.callista.be/en/page/exact)
