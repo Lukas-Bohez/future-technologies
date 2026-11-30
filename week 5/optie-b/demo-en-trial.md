@@ -20,10 +20,22 @@ Een account aanmaken en een wachtwoord kiezen doe je zelf. Ik doe dat niet voor 
 
 ## Deel 2: data voorbereiden (met Jarne)
 
-De volledige CSV's staan in de groepschat (`zitwerk-bedrijven.csv`, `-contactpersonen.csv`, `-offertes.csv`, `-producten.csv`). Ik heb enkel de eerste vijf rijen gezien.
+Jarne heeft de opgeschoonde bestanden in de team-repo gezet (commit `f38b897`, 30/11/2026):
 
-Opschoning volgens de gezamenlijke offerte, **vóór** de import:
-- 4 dubbele bedrijven (ID 1/31, 5/32, 8/33, 22/34): in de demo laten we er minstens één bewust staan en tonen we het samenvoegen
+| Bestand | Rijen | Extra kolommen t.o.v. het origineel |
+|---|---|---|
+| `zitwerk-bedrijven-opgeschoond.csv` | 30 (was 34) | `samengevoegd_met_id`, `account_manager_te_bevestigen` |
+| `zitwerk-contactpersonen-opgeschoond.csv` | 64 | `oorspronkelijk_bedrijf_id`, `toestemming_aangevuld`, `email_ontbreekt`, `mailbaar` |
+| `zitwerk-offertes-opgeschoond.csv` | 45 | `vervaldatum_contract`, `vervaldatum_testdata` |
+| `zitwerk-producten-opgeschoond.csv` | 12 | geen |
+
+Gevolgen voor de demo:
+- **Stap 2 (duplicaat oplossen)** kan niet met de opgeschoonde bedrijven: de 4 dubbele paren zijn al samengevoegd. Voor de demo moet er een dubbel record in zitten. Vraag Jarne om het oorspronkelijke bestand erbij te houden, of voeg zelf één bewust dubbel bedrijf toe.
+- Het veld **vervaldatum onderhoudscontract** bestaat al in de offertes (`vervaldatum_contract`). Importeer het als datumveld; dan hoeven we het niet apart toe te voegen.
+- `mailbaar` en `toestemming_aangevuld` kunnen rechtstreeks als velden mee, zodat de GDPR-regel ("alleen mailbaar bij toestemming en e-mail") zichtbaar is.
+- `vervaldatum_testdata` lijkt een kolom voor de testdata: nagaan wat Jarne ermee bedoelt vóór je haar importeert.
+
+Opschoning volgens de gezamenlijke offerte, die bij de import nog telt:
 - contactpersonen zonder toestemming: behandelen als "nee"
 - onlogische offertebedragen en toekomstige opvolgdata: markeren, niet stilletjes "repareren"
 
@@ -36,7 +48,7 @@ Importvolgorde en veldkoppeling:
 | 3 | producten | Products (+ Price Book) | `artikelnummer` als productcode |
 | 4 | offertes | Deals | `status` wordt de fase; extra datumveld "Laatste opvolging"; bedrag en offertedatum meenemen |
 
-Extra veld voor de demo: **vervaldatum onderhoudscontract**, zoals in de gezamenlijke offerte afgesproken.
+Extra veld voor de demo: **vervaldatum onderhoudscontract** (komt uit `vervaldatum_contract`, zoals in de gezamenlijke offerte afgesproken).
 
 ## Deel 3: demoscript (±3 minuten, 6 stappen uit de gezamenlijke offerte)
 
@@ -62,6 +74,6 @@ Technisch voor stap 6 *(te testen)*: workflowregel op het datumveld "Laatste opv
 
 ## Wat je nog nodig hebt van het team
 
-- De vier volledige CSV's (nu alleen als bijlage in de chat)
+- Het oorspronkelijke bedrijvenbestand met de dubbels (voor demostap 2) en uitleg over `vervaldatum_testdata`
 - Bevestiging van uurtarief en buffer, zodat de uren van A en B vergelijkbaar zijn
 - Beslissing over wie de demo's van A en B aan elkaar plakt (Jarne: data en demo's)
